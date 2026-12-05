@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #eef1f4;
+  --color-sheet: #ffffff;
+  --color-ink: #1a1a1a;
+  --color-graphite: #59616b;
+  --color-rule: #d3dbe2;
+  --color-pencil: #1e5fd0;
+  --color-nonphoto: #a4dded;
+  --color-wash: #cfe9f6;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Courier Prime", ui-monospace, "Courier New", monospace;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: var(--color-nonphoto);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-pencil);
+  outline-offset: 2px;
+}
+
+/* A script page: white sheet, blue margin rule like a pad the editor marks up. */
+.sheet {
+  background: var(--color-sheet);
+  border: 1px solid var(--color-rule);
+  position: relative;
+  padding: 1.75rem 1.5rem 1.75rem 3.25rem;
+}
+.sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2.25rem;
+  width: 1px;
+  background: var(--color-nonphoto);
+}
+@media (max-width: 640px) {
+  .sheet {
+    padding: 1.25rem 1rem 1.25rem 2.25rem;
+  }
+  .script {
+    font-size: 0.9375rem;
+  }
+  .sheet::before {
+    left: 1.4rem;
+  }
+}
+
+.script {
+  font-family: var(--font-script);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* The editor: a transparent textarea over a backdrop that carries the marks. */
+.editor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  resize: none;
+  background: transparent;
+  color: var(--color-ink);
+  caret-color: var(--color-pencil);
+  border: 0;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+.editor::placeholder {
+  color: var(--color-graphite);
+}
+.backdrop {
+  color: transparent;
+  pointer-events: none;
+}
+
+.mk {
+  color: inherit;
+  background-color: transparent;
+  border-radius: 2px;
+  background-image: linear-gradient(var(--color-wash), var(--color-wash));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--color-pencil);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color 120ms;
+}
+.mk[data-sev="smell"] {
+  background-image: none;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 2px;
+}
+.mk[data-active] {
+  background-image: linear-gradient(var(--color-nonphoto), var(--color-nonphoto));
+}
+.backdrop .mk {
+  color: transparent;
+}
+
+/* The one moment of motion: the blue pencil runs across each tell when a sample loads. */
+.drawing .mk {
+  animation: draw 520ms cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 110ms + 250ms);
+}
+@keyframes draw {
+  from {
+    background-size: 0% 100%;
+    text-decoration-color: transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .drawing .mk {
+    animation: none;
+  }
+}
+
+.term {
+  font-family: var(--font-script);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

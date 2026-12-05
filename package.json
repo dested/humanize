@@ -1,0 +1,28 @@
+{
+  "name": "humanize",
+  "version": "0.1.0",
+  "description": "Find and fix the AI tell in voiceover scripts and copy that Claude writes",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dested/humanize.git"
+  },
+  "homepage": "https://humanize.dested.com",
+  "bin": {
+    "humanize": "src/cli.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "compromise": "^14.21.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  }
+}
